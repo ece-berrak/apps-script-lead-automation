@@ -75,7 +75,12 @@ docs/
 8. **Run the tests in order** from the editor toolbar:
    `testConfig` → `testSheets` → `testGoogleChat` → `testApollo` → `testHubSpot` → `testFullFlow`.
 9. **Deploy → New deployment → Web app**, *Execute as: Me*, *Who has access: Anyone*. Copy the `/exec` URL — that's your webhook.
-10. **Wire your form** using the pattern in [`examples/frontend-snippet.html`](examples/frontend-snippet.html).
+10. **Wire your form** to the webhook. See [`docs/integrations.md`](docs/integrations.md) for ready-to-paste snippets covering:
+    - Vanilla HTML / JavaScript ([live example](examples/frontend-snippet.html))
+    - React / SPAs
+    - WordPress — Gravity Forms, WPForms, Elementor Forms, Contact Form 7 (with PHP hooks)
+    - Webflow, Tally, Typeform (via native webhooks or Zapier/Make)
+    - Server-side: curl, Node.js, Python
 
 ---
 
