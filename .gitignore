@@ -1,0 +1,17 @@
+# Apps Script project metadata (created by clasp)
+.clasp.json
+.clasprc.json
+
+# Local env / secrets (don't ever commit these — keys live in Script Properties)
+.env
+.env.local
+*.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp

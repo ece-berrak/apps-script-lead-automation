@@ -1,0 +1,53 @@
+<!--
+  Example: wire any HTML form to the lead-automation webhook.
+
+  Pattern: the form keeps doing whatever it was doing (email service, success
+  state, etc.) and we fire a parallel, non-blocking POST to the Apps Script
+  web app. If the webhook is down, the user still gets a clean success UX —
+  only the CRM/Sheet/Chat side suffers, which the team will notice on its own.
+
+  CORS note: Apps Script web apps don't reliably answer CORS preflight, so we
+  send the body as text/plain. doPost() in Webhook.gs still parses it as JSON
+  because the body itself is a JSON string — the Content-Type header is just
+  what determines whether the browser preflights.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Contact form — lead-automation example</title>
+</head>
+<body>
+  <form id="contact-form">
+    <input name="name"    placeholder="Name"    required>
+    <input name="email"   placeholder="Email"   required type="email">
+    <input name="company" placeholder="Company">
+    <input name="phone"   placeholder="Phone">
+    <textarea name="message" placeholder="Message"></textarea>
+    <button type="submit">Send</button>
+  </form>
+
+  <script>
+    // Paste the Web App URL you got from Apps Script -> Deploy -> Web app.
+    const LEAD_WEBHOOK = 'https://script.google.com/macros/s/REPLACE_ME/exec';
+
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      // Fire-and-forget: any failure here is logged but never blocks the user.
+      fetch(LEAD_WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoid CORS preflight
+        body: JSON.stringify(data),
+      }).catch(err => console.warn('Lead webhook failed:', err));
+
+      // ...continue with your existing email send / success UI here.
+      alert('Thanks — we will be in touch.');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
